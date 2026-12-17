@@ -1,0 +1,20 @@
+{
+  "architecture": "Original pretrained YOLOv7 106 modules",
+  "source_weights": "/content/yolov7/yolov7.pt",
+  "training": "COCO128 train2017 subset (128 images)",
+  "B5": "freeze 0-104; train Detect 105",
+  "C5": "freeze 0-101; train RepConv 102-104 + Detect 105",
+  "epochs": 5,
+  "batch_size": 4,
+  "train_input": 640,
+  "warmup": "modified short-run trainer: ~1 epoch",
+  "evaluation": "fixed random sample of 500 COCO val2017 images",
+  "seed": 20261212,
+  "evaluation_sizes": [
+    320,
+    640,
+    960
+  ],
+  "metric_note": "COCO AP_S is based on original GT annotation area <1024 px2",
+  "warning": "not 5000-image official COCO metric; cannot compare directly with enriched 60-image AP"
+}

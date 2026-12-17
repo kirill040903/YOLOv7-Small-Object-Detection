@@ -1,0 +1,11 @@
+# Supplemental Python packages installed by the project notebook (Colab supplies torch/torchvision).
+# Official YOLOv7 has additional upstream dependencies. Follow its requirements as appropriate.
+pycocotools
+thop
+seaborn
+PyYAML
+pandas
+tqdm
+requests
+Pillow
+matplotlib

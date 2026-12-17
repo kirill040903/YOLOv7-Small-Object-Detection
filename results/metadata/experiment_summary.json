@@ -1,0 +1,13 @@
+{
+  "evaluation_images": 500,
+  "evaluation_sample_seed": 20261212,
+  "base": "pretrained YOLOv7",
+  "B5_lowLR": "Detect (layer 105)",
+  "C5_lowLR": "RepConv(102-104)+Detect(105)",
+  "epochs": 5,
+  "batch_size": 4,
+  "input_size": 640,
+  "lr0": 0.0001,
+  "warmup_bias_lr": 0.0001,
+  "note": "Small dataset fine-tuning exploratory result; not full COCO test result."
+}

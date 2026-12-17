@@ -1,0 +1,821 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797223061.329370    5562 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797223064.566195    5562 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+YOLOR 🚀 v0.1-128-ga207844 torch 2.14.1+cu130 CUDA:0 (Tesla T4, 14912.6875MB)
+
+Namespace(weights='/content/yolov7/yolov7.pt', cfg='/content/yolov7/cfg/training/yolov7.yaml', data='/content/YOLOv7_meeting/coco128_head_demo.yaml', hyp='/content/YOLOv7_meeting/final_20261221/recovery_lr1e4/hyp.low_lr1e4.yaml', epochs=5, batch_size=4, img_size=[640, 640], rect=False, resume=False, nosave=False, notest=False, noautoanchor=True, evolve=False, bucket='', cache_images=False, image_weights=False, device='0', multi_scale=False, single_cls=False, adam=False, sync_bn=False, local_rank=-1, workers=2, project='/content/YOLOv7_meeting/final_20261221/recovery_lr1e4/train_5epoch', entity=None, name='B5_detect_lr1e4', exist_ok=True, quad=False, linear_lr=False, label_smoothing=0.0, upload_dataset=False, bbox_interval=-1, save_period=-1, artifact_alias='latest', freeze=[105], v5_metric=False, world_size=1, global_rank=-1, save_dir='/content/YOLOv7_meeting/final_20261221/recovery_lr1e4/train_5epoch/B5_detect_lr1e4', total_batch_size=4)
+[34m[1mtensorboard: [0mStart with 'tensorboard --logdir /content/YOLOv7_meeting/final_20261221/recovery_lr1e4/train_5epoch', view at http://localhost:6006/
+[34m[1mhyperparameters: [0mlr0=0.0001, lrf=0.1, momentum=0.937, weight_decay=0.0005, warmup_epochs=3.0, warmup_momentum=0.8, warmup_bias_lr=0.0001, box=0.05, cls=0.3, cls_pw=1.0, obj=0.7, obj_pw=1.0, iou_t=0.2, anchor_t=4.0, fl_gamma=0.0, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, degrees=0.0, translate=0.2, scale=0.9, shear=0.0, perspective=0.0, flipud=0.0, fliplr=0.5, mosaic=1.0, mixup=0.15, copy_paste=0.0, paste_in=0.15, loss_ota=1
+
+                 from  n    params  module                                  arguments                     
+  0                -1  1       928  models.common.Conv                      [3, 32, 3, 1]                 
+  1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]                
+  2                -1  1     36992  models.common.Conv                      [64, 64, 3, 1]                
+  3                -1  1     73984  models.common.Conv                      [64, 128, 3, 2]               
+  4                -1  1      8320  models.common.Conv                      [128, 64, 1, 1]               
+  5                -2  1      8320  models.common.Conv                      [128, 64, 1, 1]               
+  6                -1  1     36992  models.common.Conv                      [64, 64, 3, 1]                
+  7                -1  1     36992  models.common.Conv                      [64, 64, 3, 1]                
+  8                -1  1     36992  models.common.Conv                      [64, 64, 3, 1]                
+  9                -1  1     36992  models.common.Conv                      [64, 64, 3, 1]                
+ 10  [-1, -3, -5, -6]  1         0  models.common.Concat                    [1]                           
+ 11                -1  1     66048  models.common.Conv                      [256, 256, 1, 1]              
+ 12                -1  1         0  models.common.MP                        []                            
+ 13                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 14                -3  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 15                -1  1    147712  models.common.Conv                      [128, 128, 3, 2]              
+ 16          [-1, -3]  1         0  models.common.Concat                    [1]                           
+ 17                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 18                -2  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 19                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 20                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 21                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 22                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 23  [-1, -3, -5, -6]  1         0  models.common.Concat                    [1]                           
+ 24                -1  1    263168  models.common.Conv                      [512, 512, 1, 1]              
+ 25                -1  1         0  models.common.MP                        []                            
+ 26                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 27                -3  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 28                -1  1    590336  models.common.Conv                      [256, 256, 3, 2]              
+ 29          [-1, -3]  1         0  models.common.Concat                    [1]                           
+ 30                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 31                -2  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 32                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 33                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 34                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 35                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 36  [-1, -3, -5, -6]  1         0  models.common.Concat                    [1]                           
+ 37                -1  1   1050624  models.common.Conv                      [1024, 1024, 1, 1]            
+ 38                -1  1         0  models.common.MP                        []                            
+ 39                -1  1    525312  models.common.Conv                      [1024, 512, 1, 1]             
+ 40                -3  1    525312  models.common.Conv                      [1024, 512, 1, 1]             
+ 41                -1  1   2360320  models.common.Conv                      [512, 512, 3, 2]              
+ 42          [-1, -3]  1         0  models.common.Concat                    [1]                           
+ 43                -1  1    262656  models.common.Conv                      [1024, 256, 1, 1]             
+ 44                -2  1    262656  models.common.Conv                      [1024, 256, 1, 1]             
+ 45                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 46                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 47                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 48                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 49  [-1, -3, -5, -6]  1         0  models.common.Concat                    [1]                           
+ 50                -1  1   1050624  models.common.Conv                      [1024, 1024, 1, 1]            
+ 51                -1  1   7609344  models.common.SPPCSPC                   [1024, 512, 1]                
+ 52                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 53                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 54                37  1    262656  models.common.Conv                      [1024, 256, 1, 1]             
+ 55          [-1, -2]  1         0  models.common.Concat                    [1]                           
+ 56                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 57                -2  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 58                -1  1    295168  models.common.Conv                      [256, 128, 3, 1]              
+ 59                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 60                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 61                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 62[-1, -2, -3, -4, -5, -6]  1         0  models.common.Concat                    [1]                           
+ 63                -1  1    262656  models.common.Conv                      [1024, 256, 1, 1]             
+ 64                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 65                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 66                24  1     65792  models.common.Conv                      [512, 128, 1, 1]              
+ 67          [-1, -2]  1         0  models.common.Concat                    [1]                           
+ 68                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 69                -2  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 70                -1  1     73856  models.common.Conv                      [128, 64, 3, 1]               
+ 71                -1  1     36992  models.common.Conv                      [64, 64, 3, 1]                
+ 72                -1  1     36992  models.common.Conv                      [64, 64, 3, 1]                
+ 73                -1  1     36992  models.common.Conv                      [64, 64, 3, 1]                
+ 74[-1, -2, -3, -4, -5, -6]  1         0  models.common.Concat                    [1]                           
+ 75                -1  1     65792  models.common.Conv                      [512, 128, 1, 1]              
+ 76                -1  1         0  models.common.MP                        []                            
+ 77                -1  1     16640  models.common.Conv                      [128, 128, 1, 1]              
+ 78                -3  1     16640  models.common.Conv                      [128, 128, 1, 1]              
+ 79                -1  1    147712  models.common.Conv                      [128, 128, 3, 2]              
+ 80      [-1, -3, 63]  1         0  models.common.Concat                    [1]                           
+ 81                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 82                -2  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 83                -1  1    295168  models.common.Conv                      [256, 128, 3, 1]              
+ 84                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 85                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 86                -1  1    147712  models.common.Conv                      [128, 128, 3, 1]              
+ 87[-1, -2, -3, -4, -5, -6]  1         0  models.common.Concat                    [1]                           
+ 88                -1  1    262656  models.common.Conv                      [1024, 256, 1, 1]             
+ 89                -1  1         0  models.common.MP                        []                            
+ 90                -1  1     66048  models.common.Conv                      [256, 256, 1, 1]              
+ 91                -3  1     66048  models.common.Conv                      [256, 256, 1, 1]              
+ 92                -1  1    590336  models.common.Conv                      [256, 256, 3, 2]              
+ 93      [-1, -3, 51]  1         0  models.common.Concat                    [1]                           
+ 94                -1  1    525312  models.common.Conv                      [1024, 512, 1, 1]             
+ 95                -2  1    525312  models.common.Conv                      [1024, 512, 1, 1]             
+ 96                -1  1   1180160  models.common.Conv                      [512, 256, 3, 1]              
+ 97                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 98                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+ 99                -1  1    590336  models.common.Conv                      [256, 256, 3, 1]              
+100[-1, -2, -3, -4, -5, -6]  1         0  models.common.Concat                    [1]                           
+101                -1  1   1049600  models.common.Conv                      [2048, 512, 1, 1]             
+102                75  1    328704  models.common.RepConv                   [128, 256, 3, 1]              
+103                88  1   1312768  models.common.RepConv                   [256, 512, 3, 1]              
+104               101  1   5246976  models.common.RepConv                   [512, 1024, 3, 1]             
+105   [102, 103, 104]  1    460282  models.yolo.IDetect                     [80, [[12, 16, 19, 36, 40, 28], [36, 75, 76, 55, 72, 146], [142, 110, 192, 243, 459, 401]], [256, 512, 1024]]
+/usr/local/lib/python3.13/dist-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4221.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Model Summary: 415 layers, 37622682 parameters, 37622682 gradients, 106.5 GFLOPS
+
+Transferred 558/566 items from /content/yolov7/yolov7.pt
+Scaled weight_decay = 0.0005
+Optimizer groups: 95 .bias, 95 conv.weight, 98 other
+freezing model.0.conv.weight
+freezing model.0.bn.weight
+freezing model.0.bn.bias
+freezing model.1.conv.weight
+freezing model.1.bn.weight
+freezing model.1.bn.bias
+freezing model.2.conv.weight
+freezing model.2.bn.weight
+freezing model.2.bn.bias
+freezing model.3.conv.weight
+freezing model.3.bn.weight
+freezing model.3.bn.bias
+freezing model.4.conv.weight
+freezing model.4.bn.weight
+freezing model.4.bn.bias
+freezing model.5.conv.weight
+freezing model.5.bn.weight
+freezing model.5.bn.bias
+freezing model.6.conv.weight
+freezing model.6.bn.weight
+freezing model.6.bn.bias
+freezing model.7.conv.weight
+freezing model.7.bn.weight
+freezing model.7.bn.bias
+freezing model.8.conv.weight
+freezing model.8.bn.weight
+freezing model.8.bn.bias
+freezing model.9.conv.weight
+freezing model.9.bn.weight
+freezing model.9.bn.bias
+freezing model.11.conv.weight
+freezing model.11.bn.weight
+freezing model.11.bn.bias
+freezing model.13.conv.weight
+freezing model.13.bn.weight
+freezing model.13.bn.bias
+freezing model.14.conv.weight
+freezing model.14.bn.weight
+freezing model.14.bn.bias
+freezing model.15.conv.weight
+freezing model.15.bn.weight
+freezing model.15.bn.bias
+freezing model.17.conv.weight
+freezing model.17.bn.weight
+freezing model.17.bn.bias
+freezing model.18.conv.weight
+freezing model.18.bn.weight
+freezing model.18.bn.bias
+freezing model.19.conv.weight
+freezing model.19.bn.weight
+freezing model.19.bn.bias
+freezing model.20.conv.weight
+freezing model.20.bn.weight
+freezing model.20.bn.bias
+freezing model.21.conv.weight
+freezing model.21.bn.weight
+freezing model.21.bn.bias
+freezing model.22.conv.weight
+freezing model.22.bn.weight
+freezing model.22.bn.bias
+freezing model.24.conv.weight
+freezing model.24.bn.weight
+freezing model.24.bn.bias
+freezing model.26.conv.weight
+freezing model.26.bn.weight
+freezing model.26.bn.bias
+freezing model.27.conv.weight
+freezing model.27.bn.weight
+freezing model.27.bn.bias
+freezing model.28.conv.weight
+freezing model.28.bn.weight
+freezing model.28.bn.bias
+freezing model.30.conv.weight
+freezing model.30.bn.weight
+freezing model.30.bn.bias
+freezing model.31.conv.weight
+freezing model.31.bn.weight
+freezing model.31.bn.bias
+freezing model.32.conv.weight
+freezing model.32.bn.weight
+freezing model.32.bn.bias
+freezing model.33.conv.weight
+freezing model.33.bn.weight
+freezing model.33.bn.bias
+freezing model.34.conv.weight
+freezing model.34.bn.weight
+freezing model.34.bn.bias
+freezing model.35.conv.weight
+freezing model.35.bn.weight
+freezing model.35.bn.bias
+freezing model.37.conv.weight
+freezing model.37.bn.weight
+freezing model.37.bn.bias
+freezing model.39.conv.weight
+freezing model.39.bn.weight
+freezing model.39.bn.bias
+freezing model.40.conv.weight
+freezing model.40.bn.weight
+freezing model.40.bn.bias
+freezing model.41.conv.weight
+freezing model.41.bn.weight
+freezing model.41.bn.bias
+freezing model.43.conv.weight
+freezing model.43.bn.weight
+freezing model.43.bn.bias
+freezing model.44.conv.weight
+freezing model.44.bn.weight
+freezing model.44.bn.bias
+freezing model.45.conv.weight
+freezing model.45.bn.weight
+freezing model.45.bn.bias
+freezing model.46.conv.weight
+freezing model.46.bn.weight
+freezing model.46.bn.bias
+freezing model.47.conv.weight
+freezing model.47.bn.weight
+freezing model.47.bn.bias
+freezing model.48.conv.weight
+freezing model.48.bn.weight
+freezing model.48.bn.bias
+freezing model.50.conv.weight
+freezing model.50.bn.weight
+freezing model.50.bn.bias
+freezing model.51.cv1.conv.weight
+freezing model.51.cv1.bn.weight
+freezing model.51.cv1.bn.bias
+freezing model.51.cv2.conv.weight
+freezing model.51.cv2.bn.weight
+freezing model.51.cv2.bn.bias
+freezing model.51.cv3.conv.weight
+freezing model.51.cv3.bn.weight
+freezing model.51.cv3.bn.bias
+freezing model.51.cv4.conv.weight
+freezing model.51.cv4.bn.weight
+freezing model.51.cv4.bn.bias
+freezing model.51.cv5.conv.weight
+freezing model.51.cv5.bn.weight
+freezing model.51.cv5.bn.bias
+freezing model.51.cv6.conv.weight
+freezing model.51.cv6.bn.weight
+freezing model.51.cv6.bn.bias
+freezing model.51.cv7.conv.weight
+freezing model.51.cv7.bn.weight
+freezing model.51.cv7.bn.bias
+freezing model.52.conv.weight
+freezing model.52.bn.weight
+freezing model.52.bn.bias
+freezing model.54.conv.weight
+freezing model.54.bn.weight
+freezing model.54.bn.bias
+freezing model.56.conv.weight
+freezing model.56.bn.weight
+freezing model.56.bn.bias
+freezing model.57.conv.weight
+freezing model.57.bn.weight
+freezing model.57.bn.bias
+freezing model.58.conv.weight
+freezing model.58.bn.weight
+freezing model.58.bn.bias
+freezing model.59.conv.weight
+freezing model.59.bn.weight
+freezing model.59.bn.bias
+freezing model.60.conv.weight
+freezing model.60.bn.weight
+freezing model.60.bn.bias
+freezing model.61.conv.weight
+freezing model.61.bn.weight
+freezing model.61.bn.bias
+freezing model.63.conv.weight
+freezing model.63.bn.weight
+freezing model.63.bn.bias
+freezing model.64.conv.weight
+freezing model.64.bn.weight
+freezing model.64.bn.bias
+freezing model.66.conv.weight
+freezing model.66.bn.weight
+freezing model.66.bn.bias
+freezing model.68.conv.weight
+freezing model.68.bn.weight
+freezing model.68.bn.bias
+freezing model.69.conv.weight
+freezing model.69.bn.weight
+freezing model.69.bn.bias
+freezing model.70.conv.weight
+freezing model.70.bn.weight
+freezing model.70.bn.bias
+freezing model.71.conv.weight
+freezing model.71.bn.weight
+freezing model.71.bn.bias
+freezing model.72.conv.weight
+freezing model.72.bn.weight
+freezing model.72.bn.bias
+freezing model.73.conv.weight
+freezing model.73.bn.weight
+freezing model.73.bn.bias
+freezing model.75.conv.weight
+freezing model.75.bn.weight
+freezing model.75.bn.bias
+freezing model.77.conv.weight
+freezing model.77.bn.weight
+freezing model.77.bn.bias
+freezing model.78.conv.weight
+freezing model.78.bn.weight
+freezing model.78.bn.bias
+freezing model.79.conv.weight
+freezing model.79.bn.weight
+freezing model.79.bn.bias
+freezing model.81.conv.weight
+freezing model.81.bn.weight
+freezing model.81.bn.bias
+freezing model.82.conv.weight
+freezing model.82.bn.weight
+freezing model.82.bn.bias
+freezing model.83.conv.weight
+freezing model.83.bn.weight
+freezing model.83.bn.bias
+freezing model.84.conv.weight
+freezing model.84.bn.weight
+freezing model.84.bn.bias
+freezing model.85.conv.weight
+freezing model.85.bn.weight
+freezing model.85.bn.bias
+freezing model.86.conv.weight
+freezing model.86.bn.weight
+freezing model.86.bn.bias
+freezing model.88.conv.weight
+freezing model.88.bn.weight
+freezing model.88.bn.bias
+freezing model.90.conv.weight
+freezing model.90.bn.weight
+freezing model.90.bn.bias
+freezing model.91.conv.weight
+freezing model.91.bn.weight
+freezing model.91.bn.bias
+freezing model.92.conv.weight
+freezing model.92.bn.weight
+freezing model.92.bn.bias
+freezing model.94.conv.weight
+freezing model.94.bn.weight
+freezing model.94.bn.bias
+freezing model.95.conv.weight
+freezing model.95.bn.weight
+freezing model.95.bn.bias
+freezing model.96.conv.weight
+freezing model.96.bn.weight
+freezing model.96.bn.bias
+freezing model.97.conv.weight
+freezing model.97.bn.weight
+freezing model.97.bn.bias
+freezing model.98.conv.weight
+freezing model.98.bn.weight
+freezing model.98.bn.bias
+freezing model.99.conv.weight
+freezing model.99.bn.weight
+freezing model.99.bn.bias
+freezing model.101.conv.weight
+freezing model.101.bn.weight
+freezing model.101.bn.bias
+freezing model.102.rbr_dense.0.weight
+freezing model.102.rbr_dense.1.weight
+freezing model.102.rbr_dense.1.bias
+freezing model.102.rbr_1x1.0.weight
+freezing model.102.rbr_1x1.1.weight
+freezing model.102.rbr_1x1.1.bias
+freezing model.103.rbr_dense.0.weight
+freezing model.103.rbr_dense.1.weight
+freezing model.103.rbr_dense.1.bias
+freezing model.103.rbr_1x1.0.weight
+freezing model.103.rbr_1x1.1.weight
+freezing model.103.rbr_1x1.1.bias
+freezing model.104.rbr_dense.0.weight
+freezing model.104.rbr_dense.1.weight
+freezing model.104.rbr_dense.1.bias
+freezing model.104.rbr_1x1.0.weight
+freezing model.104.rbr_1x1.1.weight
+freezing model.104.rbr_1x1.1.bias
+
+[34m[1mtrain: [0mScanning '/content/datasets/coco128/labels/train2017.cache' images and labels... 126 found, 2 missing, 0 empty, 0 corrupted: 100%|██████████| 128/128 [00:00<?, ?it/s]
+[34m[1mtrain: [0mScanning '/content/datasets/coco128/labels/train2017.cache' images and labels... 126 found, 2 missing, 0 empty, 0 corrupted: 100%|██████████| 128/128 [00:00<?, ?it/s]
+
+[34m[1mval: [0mScanning '/content/YOLOv7_meeting/data/labels/val2017.cache' images and labels... 60 found, 0 missing, 0 empty, 0 corrupted: 100%|██████████| 60/60 [00:00<?, ?it/s]
+[34m[1mval: [0mScanning '/content/YOLOv7_meeting/data/labels/val2017.cache' images and labels... 60 found, 0 missing, 0 empty, 0 corrupted: 100%|██████████| 60/60 [00:00<?, ?it/s]
+/content/yolov7/train_recovery_low_lr.py:299: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler(enabled=cuda)
+Image sizes 640 train, 640 test
+Using 2 dataloader workers
+Logging results to /content/YOLOv7_meeting/final_20261221/recovery_lr1e4/train_5epoch/B5_detect_lr1e4
+Starting training for 5 epochs...
+
+     Epoch   gpu_mem       box       obj       cls     total    labels  img_size
+
+  0%|          | 0/32 [00:00<?, ?it/s]/content/yolov7/train_recovery_low_lr.py:363: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(enabled=cuda):
+
+       0/4     0.51G   0.02709   0.01554  0.003473   0.04611        62       640:   0%|          | 0/32 [00:02<?, ?it/s]
+       0/4     0.51G   0.02709   0.01554  0.003473   0.04611        62       640:   3%|▎         | 1/32 [00:02<01:09,  2.25s/it]
+       0/4    0.887G   0.02758   0.02131  0.007539   0.05643        67       640:   3%|▎         | 1/32 [00:02<01:09,  2.25s/it]
+       0/4    0.887G   0.02758   0.02131  0.007539   0.05643        67       640:   6%|▋         | 2/32 [00:02<00:31,  1.06s/it]
+       0/4     1.05G   0.02729   0.02433  0.006857   0.05848        89       640:   6%|▋         | 2/32 [00:02<00:31,  1.06s/it]
+       0/4     1.05G   0.02729   0.02433  0.006857   0.05848        89       640:   9%|▉         | 3/32 [00:02<00:19,  1.48it/s]
+       0/4     1.05G   0.02679   0.02411  0.006543   0.05745        72       640:   9%|▉         | 3/32 [00:02<00:19,  1.48it/s]
+       0/4     1.05G   0.02679   0.02411  0.006543   0.05745        72       640:  12%|█▎        | 4/32 [00:02<00:13,  2.09it/s]
+       0/4     1.05G    0.0276    0.0292  0.006299    0.0631       142       640:  12%|█▎        | 4/32 [00:03<00:13,  2.09it/s]
+       0/4     1.05G    0.0276    0.0292  0.006299    0.0631       142       640:  16%|█▌        | 5/32 [00:03<00:10,  2.64it/s]
+       0/4     1.05G   0.02743   0.02881  0.005972   0.06221        93       640:  16%|█▌        | 5/32 [00:03<00:10,  2.64it/s]
+       0/4     1.05G   0.02743   0.02881  0.005972   0.06221        93       640:  19%|█▉        | 6/32 [00:03<00:08,  3.17it/s]
+       0/4     1.05G   0.02681   0.02856  0.005943   0.06131        55       640:  19%|█▉        | 6/32 [00:03<00:08,  3.17it/s]
+       0/4     1.05G   0.02681   0.02856  0.005943   0.06131        55       640:  22%|██▏       | 7/32 [00:03<00:06,  3.72it/s]
+       0/4     1.05G   0.02698   0.02777  0.005917   0.06067        82       640:  22%|██▏       | 7/32 [00:03<00:06,  3.72it/s]
+       0/4     1.05G   0.02698   0.02777  0.005917   0.06067        82       640:  25%|██▌       | 8/32 [00:03<00:05,  4.19it/s]
+       0/4     1.05G   0.02681   0.02709  0.005524   0.05943        68       640:  25%|██▌       | 8/32 [00:03<00:05,  4.19it/s]
+       0/4     1.05G   0.02681   0.02709  0.005524   0.05943        68       640:  28%|██▊       | 9/32 [00:03<00:05,  4.38it/s]
+       0/4     1.05G   0.02728    0.0255  0.005919    0.0587        62       640:  28%|██▊       | 9/32 [00:04<00:05,  4.38it/s]
+       0/4     1.05G   0.02728    0.0255  0.005919    0.0587        62       640:  31%|███▏      | 10/32 [00:04<00:04,  4.58it/s]
+       0/4     1.05G   0.02712   0.02475  0.005687   0.05756        57       640:  31%|███▏      | 10/32 [00:04<00:04,  4.58it/s]
+       0/4     1.05G   0.02712   0.02475  0.005687   0.05756        57       640:  34%|███▍      | 11/32 [00:04<00:04,  4.29it/s]
+       0/4     1.05G   0.02716   0.02464  0.005731   0.05752        54       640:  34%|███▍      | 11/32 [00:04<00:04,  4.29it/s]
+       0/4     1.05G   0.02716   0.02464  0.005731   0.05752        54       640:  38%|███▊      | 12/32 [00:04<00:04,  4.80it/s]
+       0/4     1.05G   0.02715   0.02411  0.005995   0.05726        62       640:  38%|███▊      | 12/32 [00:04<00:04,  4.80it/s]
+       0/4     1.05G   0.02715   0.02411  0.005995   0.05726        62       640:  41%|████      | 13/32 [00:04<00:03,  5.29it/s]
+       0/4     1.05G   0.02728   0.02429  0.006125   0.05769        45       640:  41%|████      | 13/32 [00:04<00:03,  5.29it/s]
+       0/4     1.05G   0.02728   0.02429  0.006125   0.05769        45       640:  44%|████▍     | 14/32 [00:04<00:03,  5.76it/s]
+       0/4     1.05G   0.02739   0.02371   0.00597   0.05706        48       640:  44%|████▍     | 14/32 [00:04<00:03,  5.76it/s]
+       0/4     1.05G   0.02739   0.02371   0.00597   0.05706        48       640:  47%|████▋     | 15/32 [00:04<00:02,  6.22it/s]
+       0/4     1.05G   0.02744   0.02338  0.005891   0.05672        65       640:  47%|████▋     | 15/32 [00:04<00:02,  6.22it/s]
+       0/4     1.05G   0.02744   0.02338  0.005891   0.05672        65       640:  50%|█████     | 16/32 [00:04<00:02,  6.55it/s]
+       0/4     1.05G   0.02696   0.02317  0.005892   0.05602        50       640:  50%|█████     | 16/32 [00:05<00:02,  6.55it/s]
+       0/4     1.05G   0.02696   0.02317  0.005892   0.05602        50       640:  53%|█████▎    | 17/32 [00:05<00:02,  5.99it/s]
+       0/4     1.05G    0.0268   0.02353  0.005818   0.05615        83       640:  53%|█████▎    | 17/32 [00:05<00:02,  5.99it/s]
+       0/4     1.05G    0.0268   0.02353  0.005818   0.05615        83       640:  56%|█████▋    | 18/32 [00:05<00:02,  6.41it/s]
+       0/4     1.05G   0.02673   0.02317  0.005751   0.05566        50       640:  56%|█████▋    | 18/32 [00:05<00:02,  6.41it/s]
+       0/4     1.05G   0.02673   0.02317  0.005751   0.05566        50       640:  59%|█████▉    | 19/32 [00:05<00:02,  6.18it/s]
+       0/4     1.05G   0.02637   0.02298  0.005661   0.05502        52       640:  59%|█████▉    | 19/32 [00:05<00:02,  6.18it/s]
+       0/4     1.05G   0.02637   0.02298  0.005661   0.05502        52       640:  62%|██████▎   | 20/32 [00:05<00:02,  5.93it/s]
+       0/4     1.05G   0.02648   0.02294  0.005772   0.05519        81       640:  62%|██████▎   | 20/32 [00:05<00:02,  5.93it/s]
+       0/4     1.05G   0.02648   0.02294  0.005772   0.05519        81       640:  66%|██████▌   | 21/32 [00:05<00:02,  4.99it/s]
+       0/4     1.05G   0.02625   0.02245  0.005529   0.05423        30       640:  66%|██████▌   | 21/32 [00:06<00:02,  4.99it/s]
+       0/4     1.05G   0.02625   0.02245  0.005529   0.05423        30       640:  69%|██████▉   | 22/32 [00:06<00:02,  4.67it/s]
+       0/4     1.05G   0.02652   0.02242  0.005733   0.05468        55       640:  69%|██████▉   | 22/32 [00:06<00:02,  4.67it/s]
+       0/4     1.05G   0.02652   0.02242  0.005733   0.05468        55       640:  72%|███████▏  | 23/32 [00:06<00:02,  4.19it/s]
+       0/4     1.05G   0.02666   0.02275  0.006041   0.05545        86       640:  72%|███████▏  | 23/32 [00:06<00:02,  4.19it/s]
+       0/4     1.05G   0.02666   0.02275  0.006041   0.05545        86       640:  75%|███████▌  | 24/32 [00:06<00:01,  4.18it/s]
+       0/4     1.05G   0.02648   0.02259  0.005922   0.05499        64       640:  75%|███████▌  | 24/32 [00:07<00:01,  4.18it/s]
+       0/4     1.05G   0.02648   0.02259  0.005922   0.05499        64       640:  78%|███████▊  | 25/32 [00:07<00:01,  3.82it/s]
+       0/4     1.05G   0.02636   0.02294  0.005785   0.05509       101       640:  78%|███████▊  | 25/32 [00:07<00:01,  3.82it/s]
+       0/4     1.05G   0.02636   0.02294  0.005785   0.05509       101       640:  81%|████████▏ | 26/32 [00:07<00:01,  3.86it/s]
+       0/4     1.05G   0.02644   0.02284  0.005661   0.05494        52       640:  81%|████████▏ | 26/32 [00:07<00:01,  3.86it/s]
+       0/4     1.05G   0.02644   0.02284  0.005661   0.05494        52       640:  84%|████████▍ | 27/32 [00:07<00:01,  3.39it/s]
+       0/4     1.05G   0.02652    0.0231  0.005802   0.05542        55       640:  84%|████████▍ | 27/32 [00:07<00:01,  3.39it/s]
+       0/4     1.05G   0.02652    0.0231  0.005802   0.05542        55       640:  88%|████████▊ | 28/32 [00:07<00:01,  3.59it/s]
+       0/4     1.06G    0.0263   0.02331  0.005663   0.05527        86       640:  88%|████████▊ | 28/32 [00:08<00:01,  3.59it/s]
+       0/4     1.06G    0.0263   0.02331  0.005663   0.05527        86       640:  91%|█████████ | 29/32 [00:08<00:00,  3.26it/s]
+       0/4     1.06G   0.02646   0.02352  0.006039   0.05601       100       640:  91%|█████████ | 29/32 [00:08<00:00,  3.26it/s]
+       0/4     1.06G   0.02646   0.02352  0.006039   0.05601       100       640:  94%|█████████▍| 30/32 [00:08<00:00,  3.81it/s]
+       0/4     1.06G   0.02639   0.02327  0.006047   0.05571        34       640:  94%|█████████▍| 30/32 [00:08<00:00,  3.81it/s]
+       0/4     1.06G   0.02639   0.02327  0.006047   0.05571        34       640:  97%|█████████▋| 31/32 [00:08<00:00,  3.89it/s]
+       0/4     1.06G   0.02649   0.02286  0.006105   0.05545        13       640:  97%|█████████▋| 31/32 [00:08<00:00,  3.89it/s]
+       0/4     1.06G   0.02649   0.02286  0.006105   0.05545        13       640: 100%|██████████| 32/32 [00:08<00:00,  4.20it/s]
+       0/4     1.06G   0.02649   0.02286  0.006105   0.05545        13       640: 100%|██████████| 32/32 [00:08<00:00,  3.60it/s]
+
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:   0%|          | 0/8 [00:00<?, ?it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  12%|█▎        | 1/8 [00:01<00:11,  1.64s/it]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  25%|██▌       | 2/8 [00:02<00:05,  1.12it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  38%|███▊      | 3/8 [00:02<00:02,  1.77it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  50%|█████     | 4/8 [00:03<00:03,  1.07it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  62%|██████▎   | 5/8 [00:03<00:01,  1.50it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  75%|███████▌  | 6/8 [00:05<00:02,  1.08s/it]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  88%|████████▊ | 7/8 [00:05<00:00,  1.24it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95: 100%|██████████| 8/8 [00:06<00:00,  1.22it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95: 100%|██████████| 8/8 [00:06<00:00,  1.17it/s]
+
+     Epoch   gpu_mem       box       obj       cls     total    labels  img_size
+                 all          60        1698       0.625       0.607       0.639       0.411
+
+  0%|          | 0/32 [00:00<?, ?it/s]
+       1/4        1G   0.02857   0.03075  0.005431   0.06476        55       640:   0%|          | 0/32 [00:00<?, ?it/s]
+       1/4        1G   0.02857   0.03075  0.005431   0.06476        55       640:   3%|▎         | 1/32 [00:00<00:05,  5.79it/s]
+       1/4        1G   0.02737   0.02811  0.004618   0.06009        64       640:   3%|▎         | 1/32 [00:00<00:05,  5.79it/s]
+       1/4        1G   0.02737   0.02811  0.004618   0.06009        64       640:   6%|▋         | 2/32 [00:00<00:05,  5.95it/s]
+       1/4        1G   0.02729   0.02791  0.005567   0.06076        71       640:   6%|▋         | 2/32 [00:00<00:05,  5.95it/s]
+       1/4        1G   0.02729   0.02791  0.005567   0.06076        71       640:   9%|▉         | 3/32 [00:00<00:04,  6.06it/s]
+       1/4        1G   0.02727   0.02728  0.005765   0.06031        58       640:   9%|▉         | 3/32 [00:00<00:04,  6.06it/s]
+       1/4        1G   0.02727   0.02728  0.005765   0.06031        58       640:  12%|█▎        | 4/32 [00:00<00:04,  6.17it/s]
+       1/4     1.16G   0.02796   0.02436  0.005631   0.05795        24       640:  12%|█▎        | 4/32 [00:00<00:04,  6.17it/s]
+       1/4     1.16G   0.02796   0.02436  0.005631   0.05795        24       640:  16%|█▌        | 5/32 [00:00<00:04,  5.95it/s]
+       1/4     1.16G    0.0273   0.02513   0.00532   0.05775        71       640:  16%|█▌        | 5/32 [00:00<00:04,  5.95it/s]
+       1/4     1.16G    0.0273   0.02513   0.00532   0.05775        71       640:  19%|█▉        | 6/32 [00:00<00:04,  6.27it/s]
+       1/4     1.16G   0.02762   0.02661  0.005577    0.0598        73       640:  19%|█▉        | 6/32 [00:01<00:04,  6.27it/s]
+       1/4     1.16G   0.02762   0.02661  0.005577    0.0598        73       640:  22%|██▏       | 7/32 [00:01<00:03,  6.61it/s]
+       1/4     1.16G   0.02722   0.02729  0.005739   0.06025        58       640:  22%|██▏       | 7/32 [00:01<00:03,  6.61it/s]
+       1/4     1.16G   0.02722   0.02729  0.005739   0.06025        58       640:  25%|██▌       | 8/32 [00:01<00:03,  6.71it/s]
+       1/4     1.16G   0.02724   0.03013  0.006122   0.06348       126       640:  25%|██▌       | 8/32 [00:01<00:03,  6.71it/s]
+       1/4     1.16G   0.02724   0.03013  0.006122   0.06348       126       640:  28%|██▊       | 9/32 [00:01<00:03,  6.87it/s]
+       1/4     1.16G   0.02672   0.02933  0.005973   0.06202        56       640:  28%|██▊       | 9/32 [00:01<00:03,  6.87it/s]
+       1/4     1.16G   0.02672   0.02933  0.005973   0.06202        56       640:  31%|███▏      | 10/32 [00:01<00:03,  6.86it/s]
+       1/4     1.16G   0.02668   0.02889  0.005796   0.06137        39       640:  31%|███▏      | 10/32 [00:01<00:03,  6.86it/s]
+       1/4     1.16G   0.02668   0.02889  0.005796   0.06137        39       640:  34%|███▍      | 11/32 [00:01<00:03,  6.92it/s]
+       1/4     1.16G   0.02644   0.02927  0.005618   0.06133        72       640:  34%|███▍      | 11/32 [00:01<00:03,  6.92it/s]
+       1/4     1.16G   0.02644   0.02927  0.005618   0.06133        72       640:  38%|███▊      | 12/32 [00:01<00:02,  6.89it/s]
+       1/4     1.16G   0.02693   0.02805  0.005555   0.06053        83       640:  38%|███▊      | 12/32 [00:01<00:02,  6.89it/s]
+       1/4     1.16G   0.02693   0.02805  0.005555   0.06053        83       640:  41%|████      | 13/32 [00:01<00:02,  6.91it/s]
+       1/4     1.16G   0.02658   0.02697  0.005333   0.05887        31       640:  41%|████      | 13/32 [00:02<00:02,  6.91it/s]
+       1/4     1.16G   0.02658   0.02697  0.005333   0.05887        31       640:  44%|████▍     | 14/32 [00:02<00:02,  6.99it/s]
+       1/4     1.16G   0.02664   0.02704  0.005221    0.0589       129       640:  44%|████▍     | 14/32 [00:02<00:02,  6.99it/s]
+       1/4     1.16G   0.02664   0.02704  0.005221    0.0589       129       640:  47%|████▋     | 15/32 [00:02<00:02,  6.81it/s]
+       1/4     1.16G   0.02683   0.02647  0.005183   0.05848        37       640:  47%|████▋     | 15/32 [00:02<00:02,  6.81it/s]
+       1/4     1.16G   0.02683   0.02647  0.005183   0.05848        37       640:  50%|█████     | 16/32 [00:02<00:02,  5.96it/s]
+       1/4     1.16G   0.02663   0.02583  0.005371   0.05783        52       640:  50%|█████     | 16/32 [00:02<00:02,  5.96it/s]
+       1/4     1.16G   0.02663   0.02583  0.005371   0.05783        52       640:  53%|█████▎    | 17/32 [00:02<00:02,  5.43it/s]
+       1/4     1.16G   0.02689   0.02645  0.005622   0.05896        89       640:  53%|█████▎    | 17/32 [00:02<00:02,  5.43it/s]
+       1/4     1.16G   0.02689   0.02645  0.005622   0.05896        89       640:  56%|█████▋    | 18/32 [00:02<00:02,  4.80it/s]
+       1/4     1.16G   0.02706   0.02642  0.005736   0.05921        71       640:  56%|█████▋    | 18/32 [00:03<00:02,  4.80it/s]
+       1/4     1.16G   0.02706   0.02642  0.005736   0.05921        71       640:  59%|█████▉    | 19/32 [00:03<00:02,  5.07it/s]
+       1/4     1.16G   0.02742   0.02651  0.005818   0.05976       104       640:  59%|█████▉    | 19/32 [00:03<00:02,  5.07it/s]
+       1/4     1.16G   0.02742   0.02651  0.005818   0.05976       104       640:  62%|██████▎   | 20/32 [00:03<00:02,  4.60it/s]
+       1/4     1.16G   0.02721   0.02598   0.00587   0.05907        33       640:  62%|██████▎   | 20/32 [00:03<00:02,  4.60it/s]
+       1/4     1.16G   0.02721   0.02598   0.00587   0.05907        33       640:  66%|██████▌   | 21/32 [00:03<00:02,  4.87it/s]
+       1/4     1.16G   0.02722   0.02558   0.00583   0.05863        64       640:  66%|██████▌   | 21/32 [00:03<00:02,  4.87it/s]
+       1/4     1.16G   0.02722   0.02558   0.00583   0.05863        64       640:  69%|██████▉   | 22/32 [00:03<00:02,  4.51it/s]
+       1/4     1.16G     0.027   0.02545  0.005692   0.05814        67       640:  69%|██████▉   | 22/32 [00:04<00:02,  4.51it/s]
+       1/4     1.16G     0.027   0.02545  0.005692   0.05814        67       640:  72%|███████▏  | 23/32 [00:04<00:02,  4.46it/s]
+       1/4     1.16G   0.02705   0.02528  0.005705   0.05804        55       640:  72%|███████▏  | 23/32 [00:04<00:02,  4.46it/s]
+       1/4     1.16G   0.02705   0.02528  0.005705   0.05804        55       640:  75%|███████▌  | 24/32 [00:04<00:01,  4.26it/s]
+       1/4     1.16G   0.02696   0.02542  0.005611   0.05799        85       640:  75%|███████▌  | 24/32 [00:04<00:01,  4.26it/s]
+       1/4     1.16G   0.02696   0.02542  0.005611   0.05799        85       640:  78%|███████▊  | 25/32 [00:04<00:01,  4.29it/s]
+       1/4     1.16G   0.02683   0.02577  0.005467   0.05807       131       640:  78%|███████▊  | 25/32 [00:04<00:01,  4.29it/s]
+       1/4     1.16G   0.02683   0.02577  0.005467   0.05807       131       640:  81%|████████▏ | 26/32 [00:04<00:01,  3.76it/s]
+       1/4     1.16G   0.02682   0.02583  0.005493   0.05815        49       640:  81%|████████▏ | 26/32 [00:05<00:01,  3.76it/s]
+       1/4     1.16G   0.02682   0.02583  0.005493   0.05815        49       640:  84%|████████▍ | 27/32 [00:05<00:01,  4.06it/s]
+       1/4     1.16G   0.02684   0.02611  0.005535   0.05848        56       640:  84%|████████▍ | 27/32 [00:05<00:01,  4.06it/s]
+       1/4     1.16G   0.02684   0.02611  0.005535   0.05848        56       640:  88%|████████▊ | 28/32 [00:05<00:00,  4.24it/s]
+       1/4     1.16G   0.02689    0.0265  0.005648   0.05904        70       640:  88%|████████▊ | 28/32 [00:05<00:00,  4.24it/s]
+       1/4     1.16G   0.02689    0.0265  0.005648   0.05904        70       640:  91%|█████████ | 29/32 [00:05<00:00,  4.21it/s]
+       1/4     1.16G    0.0272   0.02675  0.005798   0.05975        95       640:  91%|█████████ | 29/32 [00:05<00:00,  4.21it/s]
+       1/4     1.16G    0.0272   0.02675  0.005798   0.05975        95       640:  94%|█████████▍| 30/32 [00:05<00:00,  3.97it/s]
+       1/4     1.16G   0.02726   0.02633  0.005637   0.05922        20       640:  94%|█████████▍| 30/32 [00:06<00:00,  3.97it/s]
+       1/4     1.16G   0.02726   0.02633  0.005637   0.05922        20       640:  97%|█████████▋| 31/32 [00:06<00:00,  3.84it/s]
+       1/4     1.16G   0.02715   0.02619  0.005709   0.05905        39       640:  97%|█████████▋| 31/32 [00:06<00:00,  3.84it/s]
+       1/4     1.16G   0.02715   0.02619  0.005709   0.05905        39       640: 100%|██████████| 32/32 [00:06<00:00,  3.69it/s]
+       1/4     1.16G   0.02715   0.02619  0.005709   0.05905        39       640: 100%|██████████| 32/32 [00:06<00:00,  4.99it/s]
+
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:   0%|          | 0/8 [00:00<?, ?it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  12%|█▎        | 1/8 [00:00<00:02,  2.63it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  25%|██▌       | 2/8 [00:00<00:02,  2.70it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  38%|███▊      | 3/8 [00:00<00:01,  3.59it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  50%|█████     | 4/8 [00:01<00:00,  4.10it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  62%|██████▎   | 5/8 [00:01<00:00,  4.53it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  75%|███████▌  | 6/8 [00:01<00:00,  4.49it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  88%|████████▊ | 7/8 [00:01<00:00,  4.43it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95: 100%|██████████| 8/8 [00:01<00:00,  4.35it/s]
+
+     Epoch   gpu_mem       box       obj       cls     total    labels  img_size
+                 all          60        1698       0.625       0.607       0.639        0.41
+
+  0%|          | 0/32 [00:00<?, ?it/s]
+       2/4     2.19G   0.03673   0.03859  0.005881    0.0812        95       640:   0%|          | 0/32 [00:00<?, ?it/s]
+       2/4     2.19G   0.03673   0.03859  0.005881    0.0812        95       640:   3%|▎         | 1/32 [00:00<00:05,  5.94it/s]
+       2/4     2.19G   0.03144   0.02909  0.004616   0.06515        45       640:   3%|▎         | 1/32 [00:00<00:05,  5.94it/s]
+       2/4     2.19G   0.03144   0.02909  0.004616   0.06515        45       640:   6%|▋         | 2/32 [00:00<00:04,  6.60it/s]
+       2/4     2.19G   0.03235   0.02659  0.005228   0.06417        37       640:   6%|▋         | 2/32 [00:00<00:04,  6.60it/s]
+       2/4     2.19G   0.03235   0.02659  0.005228   0.06417        37       640:   9%|▉         | 3/32 [00:00<00:04,  6.50it/s]
+       2/4     2.19G   0.02952   0.02293  0.004662   0.05711        35       640:   9%|▉         | 3/32 [00:00<00:04,  6.50it/s]
+       2/4     2.19G   0.02952   0.02293  0.004662   0.05711        35       640:  12%|█▎        | 4/32 [00:00<00:04,  6.16it/s]
+       2/4     2.19G   0.02891   0.02231  0.005192   0.05642        67       640:  12%|█▎        | 4/32 [00:00<00:04,  6.16it/s]
+       2/4     2.19G   0.02891   0.02231  0.005192   0.05642        67       640:  16%|█▌        | 5/32 [00:00<00:04,  6.27it/s]
+       2/4     2.19G   0.02734   0.02254  0.005235   0.05512        45       640:  16%|█▌        | 5/32 [00:00<00:04,  6.27it/s]
+       2/4     2.19G   0.02734   0.02254  0.005235   0.05512        45       640:  19%|█▉        | 6/32 [00:00<00:03,  6.70it/s]
+       2/4     2.19G   0.02706   0.02492  0.005371   0.05735       121       640:  19%|█▉        | 6/32 [00:01<00:03,  6.70it/s]
+       2/4     2.19G   0.02706   0.02492  0.005371   0.05735       121       640:  22%|██▏       | 7/32 [00:01<00:03,  6.58it/s]
+       2/4     2.19G   0.02746    0.0274  0.005507   0.06036       119       640:  22%|██▏       | 7/32 [00:01<00:03,  6.58it/s]
+       2/4     2.19G   0.02746    0.0274  0.005507   0.06036       119       640:  25%|██▌       | 8/32 [00:01<00:03,  6.63it/s]
+       2/4     2.19G    0.0271   0.02627  0.005127    0.0585        43       640:  25%|██▌       | 8/32 [00:01<00:03,  6.63it/s]
+       2/4     2.19G    0.0271   0.02627  0.005127    0.0585        43       640:  28%|██▊       | 9/32 [00:01<00:03,  6.64it/s]
+       2/4     2.19G   0.02746   0.02452  0.005798   0.05778        31       640:  28%|██▊       | 9/32 [00:01<00:03,  6.64it/s]
+       2/4     2.19G   0.02746   0.02452  0.005798   0.05778        31       640:  31%|███▏      | 10/32 [00:01<00:03,  6.82it/s]
+       2/4     2.19G   0.02806   0.02643  0.005705   0.06019       144       640:  31%|███▏      | 10/32 [00:01<00:03,  6.82it/s]
+       2/4     2.19G   0.02806   0.02643  0.005705   0.06019       144       640:  34%|███▍      | 11/32 [00:01<00:03,  6.33it/s]
+       2/4     2.19G   0.02761   0.02551   0.00579   0.05891        34       640:  34%|███▍      | 11/32 [00:01<00:03,  6.33it/s]
+       2/4     2.19G   0.02761   0.02551   0.00579   0.05891        34       640:  38%|███▊      | 12/32 [00:01<00:03,  6.63it/s]
+       2/4     2.19G   0.02778   0.02622  0.006007   0.06001        68       640:  38%|███▊      | 12/32 [00:01<00:03,  6.63it/s]
+       2/4     2.19G   0.02778   0.02622  0.006007   0.06001        68       640:  41%|████      | 13/32 [00:01<00:02,  6.76it/s]
+       2/4     2.19G   0.02786   0.02646   0.00607   0.06038        45       640:  41%|████      | 13/32 [00:02<00:02,  6.76it/s]
+       2/4     2.19G   0.02786   0.02646   0.00607   0.06038        45       640:  44%|████▍     | 14/32 [00:02<00:02,  6.80it/s]
+       2/4     2.19G   0.02728   0.02661   0.00586   0.05975        62       640:  44%|████▍     | 14/32 [00:02<00:02,  6.80it/s]
+       2/4     2.19G   0.02728   0.02661   0.00586   0.05975        62       640:  47%|████▋     | 15/32 [00:02<00:02,  6.83it/s]
+       2/4     2.19G   0.02728   0.02609  0.005871   0.05923        23       640:  47%|████▋     | 15/32 [00:02<00:02,  6.83it/s]
+       2/4     2.19G   0.02728   0.02609  0.005871   0.05923        23       640:  50%|█████     | 16/32 [00:02<00:02,  7.02it/s]
+       2/4     2.19G   0.02694   0.02589  0.005889   0.05872        56       640:  50%|█████     | 16/32 [00:02<00:02,  7.02it/s]
+       2/4     2.19G   0.02694   0.02589  0.005889   0.05872        56       640:  53%|█████▎    | 17/32 [00:02<00:02,  6.84it/s]
+       2/4     2.19G   0.02722   0.02637   0.00604   0.05963        68       640:  53%|█████▎    | 17/32 [00:02<00:02,  6.84it/s]
+       2/4     2.19G   0.02722   0.02637   0.00604   0.05963        68       640:  56%|█████▋    | 18/32 [00:02<00:02,  6.79it/s]
+       2/4     2.19G   0.02708   0.02645   0.00591   0.05944       100       640:  56%|█████▋    | 18/32 [00:02<00:02,  6.79it/s]
+       2/4     2.19G   0.02708   0.02645   0.00591   0.05944       100       640:  59%|█████▉    | 19/32 [00:02<00:01,  6.97it/s]
+       2/4     2.19G   0.02705   0.02665  0.005713   0.05942        61       640:  59%|█████▉    | 19/32 [00:02<00:01,  6.97it/s]
+       2/4     2.19G   0.02705   0.02665  0.005713   0.05942        61       640:  62%|██████▎   | 20/32 [00:02<00:01,  6.95it/s]
+       2/4     2.19G   0.02685   0.02606  0.005632   0.05854        50       640:  62%|██████▎   | 20/32 [00:03<00:01,  6.95it/s]
+       2/4     2.19G   0.02685   0.02606  0.005632   0.05854        50       640:  66%|██████▌   | 21/32 [00:03<00:01,  6.94it/s]
+       2/4     2.19G   0.02674   0.02541  0.005812   0.05796        17       640:  66%|██████▌   | 21/32 [00:03<00:01,  6.94it/s]
+       2/4     2.19G   0.02674   0.02541  0.005812   0.05796        17       640:  69%|██████▉   | 22/32 [00:03<00:01,  7.20it/s]
+       2/4     2.19G   0.02666   0.02528   0.00578   0.05772        26       640:  69%|██████▉   | 22/32 [00:03<00:01,  7.20it/s]
+       2/4     2.19G   0.02666   0.02528   0.00578   0.05772        26       640:  72%|███████▏  | 23/32 [00:03<00:01,  7.29it/s]
+       2/4     2.19G   0.02663   0.02508  0.005806   0.05752        80       640:  72%|███████▏  | 23/32 [00:03<00:01,  7.29it/s]
+       2/4     2.19G   0.02663   0.02508  0.005806   0.05752        80       640:  75%|███████▌  | 24/32 [00:03<00:01,  7.03it/s]
+       2/4     2.19G   0.02655   0.02525  0.005772   0.05757        69       640:  75%|███████▌  | 24/32 [00:03<00:01,  7.03it/s]
+       2/4     2.19G   0.02655   0.02525  0.005772   0.05757        69       640:  78%|███████▊  | 25/32 [00:03<00:00,  7.04it/s]
+       2/4     2.19G   0.02672   0.02506  0.005666   0.05745        63       640:  78%|███████▊  | 25/32 [00:03<00:00,  7.04it/s]
+       2/4     2.19G   0.02672   0.02506  0.005666   0.05745        63       640:  81%|████████▏ | 26/32 [00:03<00:00,  6.83it/s]
+       2/4     2.19G   0.02683   0.02523  0.005809   0.05787        82       640:  81%|████████▏ | 26/32 [00:03<00:00,  6.83it/s]
+       2/4     2.19G   0.02683   0.02523  0.005809   0.05787        82       640:  84%|████████▍ | 27/32 [00:03<00:00,  6.87it/s]
+       2/4     2.19G   0.02655   0.02459  0.005799   0.05693        15       640:  84%|████████▍ | 27/32 [00:04<00:00,  6.87it/s]
+       2/4     2.19G   0.02655   0.02459  0.005799   0.05693        15       640:  88%|████████▊ | 28/32 [00:04<00:00,  7.14it/s]
+       2/4     2.19G   0.02643   0.02443  0.005686   0.05655        49       640:  88%|████████▊ | 28/32 [00:04<00:00,  7.14it/s]
+       2/4     2.19G   0.02643   0.02443  0.005686   0.05655        49       640:  91%|█████████ | 29/32 [00:04<00:00,  7.27it/s]
+       2/4     2.19G   0.02632   0.02448  0.005697    0.0565        84       640:  91%|█████████ | 29/32 [00:04<00:00,  7.27it/s]
+       2/4     2.19G   0.02632   0.02448  0.005697    0.0565        84       640:  94%|█████████▍| 30/32 [00:04<00:00,  7.21it/s]
+       2/4     2.19G   0.02615     0.024  0.005542   0.05569        18       640:  94%|█████████▍| 30/32 [00:04<00:00,  7.21it/s]
+       2/4     2.19G   0.02615     0.024  0.005542   0.05569        18       640:  97%|█████████▋| 31/32 [00:04<00:00,  7.38it/s]
+       2/4     2.19G   0.02644   0.02396  0.005603     0.056        74       640:  97%|█████████▋| 31/32 [00:04<00:00,  7.38it/s]
+       2/4     2.19G   0.02644   0.02396  0.005603     0.056        74       640: 100%|██████████| 32/32 [00:04<00:00,  7.33it/s]
+       2/4     2.19G   0.02644   0.02396  0.005603     0.056        74       640: 100%|██████████| 32/32 [00:04<00:00,  6.88it/s]
+
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:   0%|          | 0/8 [00:00<?, ?it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  12%|█▎        | 1/8 [00:00<00:02,  3.14it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  25%|██▌       | 2/8 [00:00<00:02,  2.98it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  38%|███▊      | 3/8 [00:00<00:01,  3.84it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  50%|█████     | 4/8 [00:01<00:00,  4.28it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  62%|██████▎   | 5/8 [00:01<00:00,  4.53it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  75%|███████▌  | 6/8 [00:01<00:00,  4.50it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  88%|████████▊ | 7/8 [00:01<00:00,  4.44it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95: 100%|██████████| 8/8 [00:01<00:00,  4.49it/s]
+
+     Epoch   gpu_mem       box       obj       cls     total    labels  img_size
+                 all          60        1698       0.627       0.607       0.641       0.412
+
+  0%|          | 0/32 [00:00<?, ?it/s]
+       3/4     2.19G   0.01864  0.009176  0.002062   0.02988        23       640:   0%|          | 0/32 [00:00<?, ?it/s]
+       3/4     2.19G   0.01864  0.009176  0.002062   0.02988        23       640:   3%|▎         | 1/32 [00:00<00:08,  3.74it/s]
+       3/4     2.19G   0.02625   0.02229  0.008466     0.057        45       640:   3%|▎         | 1/32 [00:00<00:08,  3.74it/s]
+       3/4     2.19G   0.02625   0.02229  0.008466     0.057        45       640:   6%|▋         | 2/32 [00:00<00:07,  4.03it/s]
+       3/4     2.19G    0.0265   0.02307  0.007848   0.05741        78       640:   6%|▋         | 2/32 [00:00<00:07,  4.03it/s]
+       3/4     2.19G    0.0265   0.02307  0.007848   0.05741        78       640:   9%|▉         | 3/32 [00:00<00:06,  4.44it/s]
+       3/4     2.19G   0.02611   0.02233  0.006594   0.05503        65       640:   9%|▉         | 3/32 [00:00<00:06,  4.44it/s]
+       3/4     2.19G   0.02611   0.02233  0.006594   0.05503        65       640:  12%|█▎        | 4/32 [00:00<00:06,  4.37it/s]
+       3/4     2.19G   0.02737   0.02201  0.007556   0.05694        83       640:  12%|█▎        | 4/32 [00:01<00:06,  4.37it/s]
+       3/4     2.19G   0.02737   0.02201  0.007556   0.05694        83       640:  16%|█▌        | 5/32 [00:01<00:06,  4.21it/s]
+       3/4     2.19G   0.02685   0.02227  0.006895   0.05602        75       640:  16%|█▌        | 5/32 [00:01<00:06,  4.21it/s]
+       3/4     2.19G   0.02685   0.02227  0.006895   0.05602        75       640:  19%|█▉        | 6/32 [00:01<00:05,  4.38it/s]
+       3/4     2.19G   0.02737   0.02101  0.007208   0.05559        36       640:  19%|█▉        | 6/32 [00:01<00:05,  4.38it/s]
+       3/4     2.19G   0.02737   0.02101  0.007208   0.05559        36       640:  22%|██▏       | 7/32 [00:01<00:05,  4.17it/s]
+       3/4     2.19G   0.02663   0.02026  0.006536   0.05342        58       640:  22%|██▏       | 7/32 [00:01<00:05,  4.17it/s]
+       3/4     2.19G   0.02663   0.02026  0.006536   0.05342        58       640:  25%|██▌       | 8/32 [00:01<00:05,  4.19it/s]
+       3/4     2.19G   0.02641   0.01969  0.006208    0.0523        81       640:  25%|██▌       | 8/32 [00:02<00:05,  4.19it/s]
+       3/4     2.19G   0.02641   0.01969  0.006208    0.0523        81       640:  28%|██▊       | 9/32 [00:02<00:05,  4.35it/s]
+       3/4     2.19G   0.02642   0.02283  0.005975   0.05523       147       640:  28%|██▊       | 9/32 [00:02<00:05,  4.35it/s]
+       3/4     2.19G   0.02642   0.02283  0.005975   0.05523       147       640:  31%|███▏      | 10/32 [00:02<00:05,  4.39it/s]
+       3/4     2.19G    0.0262   0.02251  0.005951   0.05467        45       640:  31%|███▏      | 10/32 [00:02<00:05,  4.39it/s]
+       3/4     2.19G    0.0262   0.02251  0.005951   0.05467        45       640:  34%|███▍      | 11/32 [00:02<00:05,  3.96it/s]
+       3/4     2.19G   0.02623   0.02358  0.006129   0.05594        77       640:  34%|███▍      | 11/32 [00:02<00:05,  3.96it/s]
+       3/4     2.19G   0.02623   0.02358  0.006129   0.05594        77       640:  38%|███▊      | 12/32 [00:02<00:05,  3.99it/s]
+       3/4     2.19G   0.02605   0.02377  0.006025   0.05585        89       640:  38%|███▊      | 12/32 [00:03<00:05,  3.99it/s]
+       3/4     2.19G   0.02605   0.02377  0.006025   0.05585        89       640:  41%|████      | 13/32 [00:03<00:04,  4.31it/s]
+       3/4     2.19G    0.0264   0.02323  0.005722   0.05535       113       640:  41%|████      | 13/32 [00:03<00:04,  4.31it/s]
+       3/4     2.19G    0.0264   0.02323  0.005722   0.05535       113       640:  44%|████▍     | 14/32 [00:03<00:05,  3.58it/s]
+       3/4     2.19G   0.02672   0.02421  0.005573   0.05651       134       640:  44%|████▍     | 14/32 [00:03<00:05,  3.58it/s]
+       3/4     2.19G   0.02672   0.02421  0.005573   0.05651       134       640:  47%|████▋     | 15/32 [00:03<00:04,  3.67it/s]
+       3/4     2.19G   0.02685   0.02448  0.005661   0.05699        94       640:  47%|████▋     | 15/32 [00:03<00:04,  3.67it/s]
+       3/4     2.19G   0.02685   0.02448  0.005661   0.05699        94       640:  50%|█████     | 16/32 [00:03<00:04,  3.82it/s]
+       3/4     2.19G   0.02689   0.02406  0.005665   0.05661        49       640:  50%|█████     | 16/32 [00:04<00:04,  3.82it/s]
+       3/4     2.19G   0.02689   0.02406  0.005665   0.05661        49       640:  53%|█████▎    | 17/32 [00:04<00:03,  4.22it/s]
+       3/4     2.19G   0.02699   0.02421  0.005714   0.05692        70       640:  53%|█████▎    | 17/32 [00:04<00:03,  4.22it/s]
+       3/4     2.19G   0.02699   0.02421  0.005714   0.05692        70       640:  56%|█████▋    | 18/32 [00:04<00:03,  4.66it/s]
+       3/4     2.19G   0.02714    0.0247  0.005859   0.05771        94       640:  56%|█████▋    | 18/32 [00:04<00:03,  4.66it/s]
+       3/4     2.19G   0.02714    0.0247  0.005859   0.05771        94       640:  59%|█████▉    | 19/32 [00:04<00:02,  5.10it/s]
+       3/4     2.19G   0.02657   0.02415  0.005641   0.05636        29       640:  59%|█████▉    | 19/32 [00:04<00:02,  5.10it/s]
+       3/4     2.19G   0.02657   0.02415  0.005641   0.05636        29       640:  62%|██████▎   | 20/32 [00:04<00:02,  5.54it/s]
+       3/4     2.19G   0.02674   0.02442  0.005615   0.05678        94       640:  62%|██████▎   | 20/32 [00:04<00:02,  5.54it/s]
+       3/4     2.19G   0.02674   0.02442  0.005615   0.05678        94       640:  66%|██████▌   | 21/32 [00:04<00:01,  5.93it/s]
+       3/4     2.19G   0.02666   0.02511  0.005738    0.0575        95       640:  66%|██████▌   | 21/32 [00:04<00:01,  5.93it/s]
+       3/4     2.19G   0.02666   0.02511  0.005738    0.0575        95       640:  69%|██████▉   | 22/32 [00:04<00:01,  6.16it/s]
+       3/4     2.19G   0.02688    0.0251  0.005933   0.05791        54       640:  69%|██████▉   | 22/32 [00:05<00:01,  6.16it/s]
+       3/4     2.19G   0.02688    0.0251  0.005933   0.05791        54       640:  72%|███████▏  | 23/32 [00:05<00:01,  6.25it/s]
+       3/4     2.19G   0.02694   0.02526  0.005938   0.05813        91       640:  72%|███████▏  | 23/32 [00:05<00:01,  6.25it/s]
+       3/4     2.19G   0.02694   0.02526  0.005938   0.05813        91       640:  75%|███████▌  | 24/32 [00:05<00:01,  6.56it/s]
+       3/4     2.19G   0.02705   0.02448  0.005813   0.05735         9       640:  75%|███████▌  | 24/32 [00:05<00:01,  6.56it/s]
+       3/4     2.19G   0.02705   0.02448  0.005813   0.05735         9       640:  78%|███████▊  | 25/32 [00:05<00:00,  7.04it/s]
+       3/4     2.19G   0.02701   0.02443  0.005762    0.0572        63       640:  78%|███████▊  | 25/32 [00:05<00:00,  7.04it/s]
+       3/4     2.19G   0.02701   0.02443  0.005762    0.0572        63       640:  81%|████████▏ | 26/32 [00:05<00:00,  7.15it/s]
+       3/4     2.19G   0.02723   0.02393  0.005569   0.05673        24       640:  81%|████████▏ | 26/32 [00:05<00:00,  7.15it/s]
+       3/4     2.19G   0.02723   0.02393  0.005569   0.05673        24       640:  84%|████████▍ | 27/32 [00:05<00:00,  7.35it/s]
+       3/4     2.19G   0.02707   0.02369  0.005491   0.05625        38       640:  84%|████████▍ | 27/32 [00:05<00:00,  7.35it/s]
+       3/4     2.19G   0.02707   0.02369  0.005491   0.05625        38       640:  88%|████████▊ | 28/32 [00:05<00:00,  7.48it/s]
+       3/4     2.19G   0.02694   0.02355  0.005482   0.05598        30       640:  88%|████████▊ | 28/32 [00:05<00:00,  7.48it/s]
+       3/4     2.19G   0.02694   0.02355  0.005482   0.05598        30       640:  91%|█████████ | 29/32 [00:05<00:00,  7.50it/s]
+       3/4     2.19G   0.02688   0.02375    0.0054   0.05603        79       640:  91%|█████████ | 29/32 [00:05<00:00,  7.50it/s]
+       3/4     2.19G   0.02688   0.02375    0.0054   0.05603        79       640:  94%|█████████▍| 30/32 [00:05<00:00,  7.33it/s]
+       3/4     2.19G   0.02679   0.02351  0.005525   0.05582        33       640:  94%|█████████▍| 30/32 [00:06<00:00,  7.33it/s]
+       3/4     2.19G   0.02679   0.02351  0.005525   0.05582        33       640:  97%|█████████▋| 31/32 [00:06<00:00,  7.09it/s]
+       3/4     2.19G   0.02674   0.02314  0.005415    0.0553        33       640:  97%|█████████▋| 31/32 [00:06<00:00,  7.09it/s]
+       3/4     2.19G   0.02674   0.02314  0.005415    0.0553        33       640: 100%|██████████| 32/32 [00:06<00:00,  7.17it/s]
+       3/4     2.19G   0.02674   0.02314  0.005415    0.0553        33       640: 100%|██████████| 32/32 [00:06<00:00,  5.12it/s]
+
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:   0%|          | 0/8 [00:00<?, ?it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  12%|█▎        | 1/8 [00:00<00:02,  3.21it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  25%|██▌       | 2/8 [00:00<00:01,  3.01it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  38%|███▊      | 3/8 [00:00<00:01,  3.77it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  50%|█████     | 4/8 [00:01<00:00,  4.25it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  62%|██████▎   | 5/8 [00:01<00:00,  4.61it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  75%|███████▌  | 6/8 [00:01<00:00,  4.55it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  88%|████████▊ | 7/8 [00:01<00:00,  4.48it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95: 100%|██████████| 8/8 [00:01<00:00,  4.52it/s]
+
+     Epoch   gpu_mem       box       obj       cls     total    labels  img_size
+                 all          60        1698       0.628       0.606        0.64       0.411
+
+  0%|          | 0/32 [00:00<?, ?it/s]
+       4/4     2.19G   0.02108   0.02424  0.002355   0.04768        66       640:   0%|          | 0/32 [00:00<?, ?it/s]
+       4/4     2.19G   0.02108   0.02424  0.002355   0.04768        66       640:   3%|▎         | 1/32 [00:00<00:06,  5.03it/s]
+       4/4     2.19G   0.02445   0.02747  0.003648   0.05557        65       640:   3%|▎         | 1/32 [00:00<00:06,  5.03it/s]
+       4/4     2.19G   0.02445   0.02747  0.003648   0.05557        65       640:   6%|▋         | 2/32 [00:00<00:05,  6.00it/s]
+       4/4     2.19G   0.02472   0.02413  0.006194   0.05504        28       640:   6%|▋         | 2/32 [00:00<00:05,  6.00it/s]
+       4/4     2.19G   0.02472   0.02413  0.006194   0.05504        28       640:   9%|▉         | 3/32 [00:00<00:04,  6.51it/s]
+       4/4     2.19G   0.02509   0.02375  0.005934   0.05477        56       640:   9%|▉         | 3/32 [00:00<00:04,  6.51it/s]
+       4/4     2.19G   0.02509   0.02375  0.005934   0.05477        56       640:  12%|█▎        | 4/32 [00:00<00:04,  6.63it/s]
+       4/4     2.19G     0.026   0.02518  0.006194   0.05737        90       640:  12%|█▎        | 4/32 [00:00<00:04,  6.63it/s]
+       4/4     2.19G     0.026   0.02518  0.006194   0.05737        90       640:  16%|█▌        | 5/32 [00:00<00:04,  6.48it/s]
+       4/4     2.19G   0.02602   0.02545   0.00615   0.05762        65       640:  16%|█▌        | 5/32 [00:00<00:04,  6.48it/s]
+       4/4     2.19G   0.02602   0.02545   0.00615   0.05762        65       640:  19%|█▉        | 6/32 [00:00<00:03,  6.68it/s]
+       4/4     2.19G   0.02872   0.02354  0.006373   0.05863        14       640:  19%|█▉        | 6/32 [00:01<00:03,  6.68it/s]
+       4/4     2.19G   0.02872   0.02354  0.006373   0.05863        14       640:  22%|██▏       | 7/32 [00:01<00:03,  6.59it/s]
+       4/4     2.19G   0.02911   0.02445  0.008249    0.0618        63       640:  22%|██▏       | 7/32 [00:01<00:03,  6.59it/s]
+       4/4     2.19G   0.02911   0.02445  0.008249    0.0618        63       640:  25%|██▌       | 8/32 [00:01<00:03,  6.85it/s]
+       4/4     2.19G   0.02948   0.02426  0.008489   0.06223        67       640:  25%|██▌       | 8/32 [00:01<00:03,  6.85it/s]
+       4/4     2.19G   0.02948   0.02426  0.008489   0.06223        67       640:  28%|██▊       | 9/32 [00:01<00:03,  6.80it/s]
+       4/4     2.19G   0.02898   0.02464  0.007976   0.06159       103       640:  28%|██▊       | 9/32 [00:01<00:03,  6.80it/s]
+       4/4     2.19G   0.02898   0.02464  0.007976   0.06159       103       640:  31%|███▏      | 10/32 [00:01<00:03,  6.77it/s]
+       4/4     2.19G   0.02921   0.02485   0.00769   0.06175        54       640:  31%|███▏      | 10/32 [00:01<00:03,  6.77it/s]
+       4/4     2.19G   0.02921   0.02485   0.00769   0.06175        54       640:  34%|███▍      | 11/32 [00:01<00:03,  6.61it/s]
+       4/4     2.19G   0.02902   0.02407  0.007446   0.06053        33       640:  34%|███▍      | 11/32 [00:01<00:03,  6.61it/s]
+       4/4     2.19G   0.02902   0.02407  0.007446   0.06053        33       640:  38%|███▊      | 12/32 [00:01<00:03,  6.41it/s]
+       4/4     2.19G   0.02904   0.02417  0.007595   0.06081        41       640:  38%|███▊      | 12/32 [00:01<00:03,  6.41it/s]
+       4/4     2.19G   0.02904   0.02417  0.007595   0.06081        41       640:  41%|████      | 13/32 [00:01<00:02,  6.56it/s]
+       4/4     2.19G   0.02902   0.02618  0.007565   0.06277       170       640:  41%|████      | 13/32 [00:02<00:02,  6.56it/s]
+       4/4     2.19G   0.02902   0.02618  0.007565   0.06277       170       640:  44%|████▍     | 14/32 [00:02<00:02,  6.40it/s]
+       4/4     2.19G   0.02882   0.02741  0.007826   0.06405        81       640:  44%|████▍     | 14/32 [00:02<00:02,  6.40it/s]
+       4/4     2.19G   0.02882   0.02741  0.007826   0.06405        81       640:  47%|████▋     | 15/32 [00:02<00:02,  6.44it/s]
+       4/4     2.19G   0.02883   0.02681  0.007718   0.06336        73       640:  47%|████▋     | 15/32 [00:02<00:02,  6.44it/s]
+       4/4     2.19G   0.02883   0.02681  0.007718   0.06336        73       640:  50%|█████     | 16/32 [00:02<00:02,  6.42it/s]
+       4/4     2.19G   0.02891   0.02708  0.007739   0.06373       128       640:  50%|█████     | 16/32 [00:02<00:02,  6.42it/s]
+       4/4     2.19G   0.02891   0.02708  0.007739   0.06373       128       640:  53%|█████▎    | 17/32 [00:02<00:02,  6.12it/s]
+       4/4     2.19G   0.02851   0.02738  0.007429   0.06332        79       640:  53%|█████▎    | 17/32 [00:02<00:02,  6.12it/s]
+       4/4     2.19G   0.02851   0.02738  0.007429   0.06332        79       640:  56%|█████▋    | 18/32 [00:02<00:02,  6.38it/s]
+       4/4     2.19G   0.02838   0.02757  0.007234   0.06318        87       640:  56%|█████▋    | 18/32 [00:02<00:02,  6.38it/s]
+       4/4     2.19G   0.02838   0.02757  0.007234   0.06318        87       640:  59%|█████▉    | 19/32 [00:02<00:02,  6.48it/s]
+       4/4     2.19G   0.02804   0.02727  0.007304   0.06262        38       640:  59%|█████▉    | 19/32 [00:03<00:02,  6.48it/s]
+       4/4     2.19G   0.02804   0.02727  0.007304   0.06262        38       640:  62%|██████▎   | 20/32 [00:03<00:01,  6.74it/s]
+       4/4     2.19G   0.02799   0.02758  0.007515   0.06309        94       640:  62%|██████▎   | 20/32 [00:03<00:01,  6.74it/s]
+       4/4     2.19G   0.02799   0.02758  0.007515   0.06309        94       640:  66%|██████▌   | 21/32 [00:03<00:01,  6.61it/s]
+       4/4     2.19G   0.02793   0.02662  0.007465   0.06201        27       640:  66%|██████▌   | 21/32 [00:03<00:01,  6.61it/s]
+       4/4     2.19G   0.02793   0.02662  0.007465   0.06201        27       640:  69%|██████▉   | 22/32 [00:03<00:01,  7.00it/s]
+       4/4     2.19G   0.02809   0.02685   0.00765   0.06259        61       640:  69%|██████▉   | 22/32 [00:03<00:01,  7.00it/s]
+       4/4     2.19G   0.02809   0.02685   0.00765   0.06259        61       640:  72%|███████▏  | 23/32 [00:03<00:01,  7.19it/s]
+       4/4     2.19G   0.02795   0.02741  0.007555   0.06291       114       640:  72%|███████▏  | 23/32 [00:03<00:01,  7.19it/s]
+       4/4     2.19G   0.02795   0.02741  0.007555   0.06291       114       640:  75%|███████▌  | 24/32 [00:03<00:01,  7.06it/s]
+       4/4     2.19G   0.02786    0.0276  0.007353   0.06281        82       640:  75%|███████▌  | 24/32 [00:03<00:01,  7.06it/s]
+       4/4     2.19G   0.02786    0.0276  0.007353   0.06281        82       640:  78%|███████▊  | 25/32 [00:03<00:01,  6.77it/s]
+       4/4     2.19G   0.02775   0.02729  0.007175   0.06222        57       640:  78%|███████▊  | 25/32 [00:03<00:01,  6.77it/s]
+       4/4     2.19G   0.02775   0.02729  0.007175   0.06222        57       640:  81%|████████▏ | 26/32 [00:03<00:00,  6.32it/s]
+       4/4     2.19G   0.02775   0.02711  0.007126   0.06199        76       640:  81%|████████▏ | 26/32 [00:04<00:00,  6.32it/s]
+       4/4     2.19G   0.02775   0.02711  0.007126   0.06199        76       640:  84%|████████▍ | 27/32 [00:04<00:00,  6.56it/s]
+       4/4     2.19G   0.02796   0.02672  0.007129   0.06181        28       640:  84%|████████▍ | 27/32 [00:04<00:00,  6.56it/s]
+       4/4     2.19G   0.02796   0.02672  0.007129   0.06181        28       640:  88%|████████▊ | 28/32 [00:04<00:00,  6.79it/s]
+       4/4     2.19G   0.02776   0.02668     0.007   0.06145        74       640:  88%|████████▊ | 28/32 [00:04<00:00,  6.79it/s]
+       4/4     2.19G   0.02776   0.02668     0.007   0.06145        74       640:  91%|█████████ | 29/32 [00:04<00:00,  6.63it/s]
+       4/4     2.19G   0.02779   0.02694  0.006993   0.06172        60       640:  91%|█████████ | 29/32 [00:04<00:00,  6.63it/s]
+       4/4     2.19G   0.02779   0.02694  0.006993   0.06172        60       640:  94%|█████████▍| 30/32 [00:04<00:00,  6.76it/s]
+       4/4     2.19G    0.0278   0.02697  0.006864   0.06164        89       640:  94%|█████████▍| 30/32 [00:04<00:00,  6.76it/s]
+       4/4     2.19G    0.0278   0.02697  0.006864   0.06164        89       640:  97%|█████████▋| 31/32 [00:04<00:00,  6.75it/s]
+       4/4     2.19G   0.02778   0.02718  0.006834   0.06179       101       640:  97%|█████████▋| 31/32 [00:04<00:00,  6.75it/s]
+       4/4     2.19G   0.02778   0.02718  0.006834   0.06179       101       640: 100%|██████████| 32/32 [00:04<00:00,  5.99it/s]
+       4/4     2.19G   0.02778   0.02718  0.006834   0.06179       101       640: 100%|██████████| 32/32 [00:04<00:00,  6.52it/s]
+
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:   0%|          | 0/8 [00:00<?, ?it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  12%|█▎        | 1/8 [00:00<00:04,  1.65it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  25%|██▌       | 2/8 [00:01<00:05,  1.16it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  38%|███▊      | 3/8 [00:02<00:03,  1.28it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  50%|█████     | 4/8 [00:02<00:02,  1.43it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  62%|██████▎   | 5/8 [00:03<00:01,  1.79it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  75%|███████▌  | 6/8 [00:03<00:01,  1.97it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95:  88%|████████▊ | 7/8 [00:03<00:00,  2.21it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95: 100%|██████████| 8/8 [00:04<00:00,  2.86it/s]
+               Class      Images      Labels           P           R      mAP@.5  mAP@.5:.95: 100%|██████████| 8/8 [00:04<00:00,  1.95it/s]
+5 epochs completed in 0.017 hours.
+
+                 all          60        1698       0.629       0.606        0.64       0.411
+Optimizer stripped from /content/YOLOv7_meeting/final_20261221/recovery_lr1e4/train_5epoch/B5_detect_lr1e4/weights/last.pt, 75.6MB
+Optimizer stripped from /content/YOLOv7_meeting/final_20261221/recovery_lr1e4/train_5epoch/B5_detect_lr1e4/weights/best.pt, 75.6MB
